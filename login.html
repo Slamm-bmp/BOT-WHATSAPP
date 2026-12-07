@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b0e">
+<title>Login — YASLAM BOT</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ background:#080b0e;color:#fff;
+ font-family:Inter,Arial,sans-serif;
+ min-height:100vh;
+ display:flex;align-items:center;
+ justify-content:center;padding:25px;
+}
+a{text-decoration:none;color:inherit}
+.glow{
+ position:fixed;width:350px;height:350px;
+ background:#20d987;filter:blur(150px);
+ opacity:.09;top:10%;left:50%;
+ transform:translateX(-50%);
+ pointer-events:none;
+}
+.container{width:100%;max-width:420px;position:relative;z-index:1}
+.logo{
+ display:flex;align-items:center;
+ justify-content:center;gap:10px;
+ font-size:19px;font-weight:900;margin-bottom:35px;
+}
+.logo-icon{
+ width:39px;height:39px;border-radius:11px;
+ background:#35df91;color:#06150e;
+ display:grid;place-items:center;font-size:22px;
+}
+.logo span{color:#35df91}
+.card{
+ background:#10161c;
+ border:1px solid rgba(255,255,255,.08);
+ padding:30px;border-radius:19px;
+ box-shadow:0 25px 80px #0005;
+}
+.label{
+ color:#35df91;font-size:10px;
+ font-weight:800;letter-spacing:2px;
+ margin-bottom:12px;display:block;
+}
+h1{font-size:29px;letter-spacing:-1px;margin-bottom:9px}
+.subtitle{
+ color:#8c9aa5;font-size:12px;
+ line-height:1.8;margin-bottom:28px;
+}
+.group{margin-bottom:19px}
+.group label{
+ display:block;font-size:12px;
+ font-weight:600;margin-bottom:9px;
+}
+.field{position:relative}
+input{
+ width:100%;height:49px;
+ background:#090e13;color:white;
+ border:1px solid rgba(255,255,255,.09);
+ border-radius:9px;padding:0 14px;
+ outline:none;font-family:inherit;font-size:13px;
+}
+input:focus{border-color:#35df91}
+input::placeholder{color:#596670}
+.password input{padding-right:60px}
+.toggle{
+ position:absolute;right:13px;top:50%;
+ transform:translateY(-50%);
+ background:none;border:0;
+ color:#8c9aa5;font-size:11px;
+}
+.options{
+ display:flex;justify-content:space-between;
+ align-items:center;margin:4px 0 22px;
+ font-size:11px;color:#8c9aa5;
+}
+.remember{display:flex;align-items:center;gap:7px}
+.remember input{width:14px;height:14px;accent-color:#35df91}
+.forgot{color:#35df91;font-weight:600}
+.submit{
+ width:100%;height:49px;
+ background:#35df91;color:#06150e;
+ border:0;border-radius:9px;
+ font-weight:800;font-size:13px;
+}
+.submit:disabled{opacity:.5}
+.message{
+ display:none;padding:12px;
+ margin-top:15px;border-radius:8px;
+ font-size:11px;line-height:1.6;
+}
+.message.error{display:block;background:#351719;color:#ff9999}
+.message.success{display:block;background:#123323;color:#77efad}
+.register{
+ text-align:center;margin-top:25px;
+ font-size:12px;color:#8c9aa5;
+}
+.register a{color:#35df91;font-weight:700}
+.back{
+ display:block;text-align:center;
+ color:#71808a;font-size:11px;margin-top:25px;
+}
+footer{
+ text-align:center;color:#56616a;
+ font-size:10px;margin-top:28px;
+}
+</style>
+</head>
+
+<body>
+<div class="glow"></div>
+
+<div class="container">
+
+<a href="index.html" class="logo">
+ <div class="logo-icon">Y</div>
+ YASLAM <span>BOT</span>
+</a>
+
+<div class="card">
+
+ <div class="label">WELCOME BACK</div>
+ <h1>Welcome back.</h1>
+ <p class="subtitle">
+  Login to your YASLAM BOT account and
+  manage your personal WhatsApp bot.
+ </p>
+
+ <form id="loginForm">
+
+  <div class="group">
+   <label for="email">Email Address</label>
+   <input id="email" type="email"
+    placeholder="Enter your email"
+    autocomplete="username" required>
+  </div>
+
+  <div class="group">
+   <label for="password">Password</label>
+   <div class="field password">
+    <input id="password" type="password"
+     placeholder="Enter your password"
+     autocomplete="current-password" required>
+    <button class="toggle" type="button"
+     onclick="togglePassword()">SHOW</button>
+   </div>
+  </div>
+
+  <div class="options">
+   <label class="remember">
+    <input type="checkbox" id="remember">
+    Remember me
+   </label>
+   <a href="#" class="forgot" id="forgot">Forgot password?</a>
+  </div>
+
+  <button class="submit" id="submitBtn">
+   LOGIN TO ACCOUNT →
+  </button>
+
+  <div class="message" id="message" role="status"></div>
+
+ </form>
+
+ <div class="register">
+  Don't have an account?
+  <a href="register.html">Create Account</a>
+ </div>
+
+</div>
+
+<a href="index.html" class="back">← Back to homepage</a>
+
+<footer>© 2026 YASLAM BOT. Built by Yaslam.</footer>
+
+</div>
+
+<script>
+const API_BASE="";
+
+function togglePassword(){
+ const input=document.getElementById("password");
+ const button=document.querySelector(".toggle");
+ const show=input.type==="password";
+ input.type=show?"text":"password";
+ button.textContent=show?"HIDE":"SHOW";
+}
+
+const form=document.getElementById("loginForm");
+const message=document.getElementById("message");
+const submit=document.getElementById("submitBtn");
+
+function showMessage(text,type){
+ message.textContent=text;
+ message.className="message "+type;
+}
+
+form.addEventListener("submit",async e=>{
+ e.preventDefault();
+
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+
+ if(!API_BASE){
+  showMessage(
+   "Backend belum terhubung. Login tersedia setelah server YASLAM BOT aktif.",
+   "error"
+  );
+  return;
+ }
+
+ submit.disabled=true;
+ submit.textContent="LOGGING IN...";
+
+ try{
+  const response=await fetch(
+   API_BASE.replace(/\/$/,"")+"/api/auth/login",
+   {
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({email,password})
+   }
+  );
+
+  const result=await response.json();
+
+  if(!response.ok){
+   throw new Error(result.message||"Login gagal.");
+  }
+
+  // Token handling akan disesuaikan dengan backend.
+  if(result.token){
+   sessionStorage.setItem("yaslam_token",result.token);
+  }
+
+  showMessage("Login berhasil! Mengalihkan...","success");
+
+  setTimeout(()=>{
+   location.href="dashboard.html";
+  },800);
+
+ }catch(error){
+  showMessage(error.message||"Tidak dapat menghubungi server.","error");
+ }finally{
+  submit.disabled=false;
+  submit.textContent="LOGIN TO ACCOUNT →";
+ }
+});
+
+document.getElementById("forgot").addEventListener("click",e=>{
+ e.preventDefault();
+ showMessage("Fitur reset password akan tersedia setelah backend aktif.","error");
+});
+</script>
+
+</body>
+</html>

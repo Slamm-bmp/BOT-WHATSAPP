@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -183,7 +182,8 @@ footer{
 </div>
 
 <script>
-const API_BASE="";
+// YASLAM BOT API
+const API_BASE="https://noon-accommodate-capital-qualities.trycloudflare.com";
 
 function togglePassword(){
  const input=document.getElementById("password");
@@ -209,10 +209,7 @@ form.addEventListener("submit",async e=>{
  const password=document.getElementById("password").value;
 
  if(!API_BASE){
-  showMessage(
-   "Backend belum terhubung. Login tersedia setelah server YASLAM BOT aktif.",
-   "error"
-  );
+  showMessage("Backend belum terhubung.","error");
   return;
  }
 
@@ -235,7 +232,6 @@ form.addEventListener("submit",async e=>{
    throw new Error(result.message||"Login gagal.");
   }
 
-  // Token handling akan disesuaikan dengan backend.
   if(result.token){
    sessionStorage.setItem("yaslam_token",result.token);
   }
@@ -256,7 +252,7 @@ form.addEventListener("submit",async e=>{
 
 document.getElementById("forgot").addEventListener("click",e=>{
  e.preventDefault();
- showMessage("Fitur reset password akan tersedia setelah backend aktif.","error");
+ showMessage("Fitur reset password belum tersedia.","error");
 });
 </script>
 
